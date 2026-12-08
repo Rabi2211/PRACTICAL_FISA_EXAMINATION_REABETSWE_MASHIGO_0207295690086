@@ -3,8 +3,9 @@ import random
 import tkinter as tk
 from tkinter import messagebox, ttk
 import zipfile
+import csv
 
-from logic import Learner, FundedLearner, import_learners, normalise_record, calculate_summary
+from logic import Learner, FundedLearner, import_learners, record, calculate_summary
 import database
 
 BASE_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
@@ -16,8 +17,8 @@ BACKUP_PATH = os.path.join(BASE_DIRECTORY, "backup.zip")
 def generate_report(accepted, rejected):
     summary = calculate_summary(accepted)
     lines = [
-        "LEARNER SUCCESS DESK REPORT",
-        "============================",
+       
+        
         f"Accepted records: {len(accepted)}",
         f"Rejected records: {len(rejected)}",
         f"PASS: {summary['pass']}",
@@ -112,11 +113,11 @@ class LearningBreakGame:
 class LearnerDeskApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Learner Success Desk")
+        self.root.title("Learner Database")
         self.root.geometry("1050x620")
 
         database.initialise_database()
-        self.accepted, self.rejected = import_learners(CSV_PATH)
+        self.accepted, self.rejected = import_learners("learners.csv")
         database.import_valid_learners(self.accepted)
         generate_report(self.accepted, self.rejected)
         read_report_confirmation()
@@ -174,7 +175,7 @@ class LearnerDeskApp:
 
     def add(self):
         try:
-            learner = normalise_record(self.form_data())
+            learner = record(self.form_data())
             if database.find_learner(learner.learner_id) is not None:
                 self.status.set(f"Validation error: Learner ID {learner.learner_id} already exists")
                 return

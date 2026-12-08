@@ -1,6 +1,7 @@
+import os
 import sqlite3
 
-DATABASE_NAME = "learner.db"
+DATABASE_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "learners.db")
 
 
 def connect_database():

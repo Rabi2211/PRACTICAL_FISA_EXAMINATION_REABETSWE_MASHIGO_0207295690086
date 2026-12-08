@@ -39,7 +39,7 @@ class FundedLearner(Learner):
         return 250.00
 
 
-def normalise_record(row):
+def record(row):
     learner_id = str(row.get("learner_id", "")).strip()
     name = str(row.get("name", "")).strip()
     programme = str(row.get("programme", "")).strip()
@@ -65,16 +65,16 @@ def normalise_record(row):
 
     cls = FundedLearner if learner_type == "Funded" else Learner
     return cls(learner_id, name, programme, mark, learner_type, registered_on)
+   
 
-
-def import_learners(csv_path):
+def import_learners(csv_path="learners.csv"):
     accepted = []
     rejected = []
     with open(csv_path, "r", encoding="utf-8", newline="") as csv_file:
         reader = csv.DictReader(csv_file)
         for row in reader:
             try:
-                accepted.append(normalise_record(row))
+                accepted.append(record(row))
             except (ValueError, TypeError, KeyError) as error:
                 rejected.append((row, str(error)))
     accepted.sort(key=lambda learner: learner.learner_id)

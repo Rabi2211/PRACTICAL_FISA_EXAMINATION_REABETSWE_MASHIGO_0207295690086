@@ -1,5 +1,5 @@
-LEARNER SUCCESS DESK REPORT
-============================
+
+
 Accepted records: 3
 Rejected records: 1
 PASS: 2
