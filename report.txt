@@ -1,0 +1,21 @@
+LEARNER SUCCESS DESK REPORT
+============================
+Accepted records: 3
+Rejected records: 1
+PASS: 2
+AT RISK: 1
+Distinct programmes: Data, Python
+Total fees: R1000.00
+Validated array count: 3
+Validated array total: 199
+Application rules: Mark range: 0-100; Funded fee: R250.00; Standard fee: R500.00
+
+VALID RECORDS
+L101 | Amina  Nkosi | Python | 82 | PASS | R500.00 | Follow-up: 2026-10-15
+L102 | Benjamin van Wyk | Data | 57 | AT RISK | R250.00 | Follow-up: 2026-10-17
+L103 | Carla Molefe | Python | 60 | PASS | R250.00 | Follow-up: 2026-10-19
+
+REJECTED RECORDS
+{'learner_id': 'L104', 'name': 'Dineo Sibiya', 'programme': 'Cloud', 'quiz_mark': 'not-a-mark', 'learner_type': 'Standard', 'registered_on': '2026-10-07'} | Reason: Quiz mark must be a whole number
+SUMMARY: 3 accepted, 1 rejected, PASS 2, AT RISK 1, TOTAL FEES R1000.00
+Final summary: report read and learner data saved successfully.
