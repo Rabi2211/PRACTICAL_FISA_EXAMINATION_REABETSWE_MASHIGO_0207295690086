@@ -1,1 +1,2 @@
+25aa172 Add local Git log evidence
 0771e85 Initial complete learner desk project
